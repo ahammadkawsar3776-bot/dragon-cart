@@ -3,83 +3,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dragon Cart</title>
+<title>Dragon Cart - Order Your Shoes & Bags</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
+* {
     margin: 0;
-    background: #fff;
-    color: #111;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0a0a;
+    background-image: 
+        radial-gradient(circle at 25% 40%, rgba(255, 80, 40, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 75% 80%, rgba(255, 200, 50, 0.05) 0%, transparent 60%);
+    color: #e8e8e8;
+}
+
+/* DRAGON HEADER */
 header {
     text-align: center;
-    padding: 40px 20px;
-    background: #000;
-    color: white;
+    padding: 80px 20px;
+    background: linear-gradient(145deg, #0a0505 0%, #1a0a05 50%, #0d0603 100%);
+    border-bottom: 3px solid #ff4400;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "🐉";
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.06;
+    bottom: -80px;
+    left: -50px;
+    pointer-events: none;
+    transform: rotate(-15deg);
 }
 
 header h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 58px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #ff6633, #ffaa33, #ff3300, #ff6633);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 68, 0, 0.5);
+    animation: dragonGlow 2s ease-in-out infinite;
+}
+
+@keyframes dragonGlow {
+    0% { text-shadow: 0 0 10px rgba(255, 68, 0, 0.3); }
+    50% { text-shadow: 0 0 25px rgba(255, 68, 0, 0.8); }
+    100% { text-shadow: 0 0 10px rgba(255, 68, 0, 0.3); }
+}
+
+header p {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #cc8844;
+    font-weight: 500;
+}
+
+header p:nth-of-type(2) {
+    font-size: 22px;
+    color: #ffaa44;
+    font-weight: 700;
+    background: rgba(255, 68, 0, 0.15);
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 68, 0, 0.4);
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 20px;
-    background: #00c853;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #ff4400, #cc2200);
     color: white;
     text-decoration: none;
-    border-radius: 5px;
-    margin-top: 10px;
+    border-radius: 50px;
+    margin-top: 20px;
     font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(255, 68, 0, 0.5);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 68, 0, 0.8);
 }
 
 .section {
-    padding: 30px 20px;
+    padding: 50px 20px;
     text-align: center;
 }
 
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #ff6633, #ffaa33);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    border-bottom: 3px solid #ff4400;
+    padding-bottom: 10px;
+}
+
 .products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product {
+    background: linear-gradient(145deg, #111111, #0a0a0a);
+    border-radius: 20px;
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255, 68, 0, 0.3);
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 68, 0, 0.3);
+    border-color: #ff4400;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #ffaa66;
+}
+
+.price {
+    color: #ff6633;
+    font-weight: bold;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.product p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* LIMITED STOCK BADGE */
+.stock-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4400;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* ORDER BUTTON ON EACH PRODUCT */
+.product-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #ff4400, #cc2200);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 15px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.product-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(255, 68, 0, 0.5);
+}
+
+/* TRUST SECTION - Why Choose Us */
+.trust-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 20px;
+}
+
+.trust-card {
+    background: linear-gradient(145deg, #111111, #0a0a0a);
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 220px;
+    text-align: center;
+    border: 1px solid rgba(255, 68, 0, 0.3);
+    transition: all 0.3s;
+}
+
+.trust-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4400;
+}
+
+.trust-card .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.trust-card h4 {
+    color: #ffaa44;
+    margin-bottom: 8px;
+}
+
+.trust-card p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* REVIEWS SECTION */
+.reviews-section {
+    background: linear-gradient(145deg, #0a0505, #1a0a05);
+    border: 1px solid rgba(255, 68, 0, 0.3);
+    border-radius: 40px;
+    margin: 40px 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.reviews-section h3 {
+    color: #ffaa44;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.reviews-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
     justify-content: center;
 }
 
-.product {
-    border: 1px solid #eee;
-    border-radius: 10px;
-    width: 260px;
-    padding: 15px;
+.review-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+    width: 280px;
+    text-align: left;
+    border-left: 3px solid #ff4400;
 }
 
-.product img {
-    width: 100%;
-    border-radius: 10px;
+.review-card .stars {
+    color: #ffaa44;
+    margin-bottom: 10px;
 }
 
-.price {
-    color: #00c853;
-    font-weight: bold;
+.review-card p {
+    color: #ddd;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.review-card .name {
+    color: #ff8844;
+    font-size: 12px;
+}
+
+/* Showroom */
+.showroom {
+    background: linear-gradient(135deg, #0a0505, #1a0a05);
+    border: 1px solid rgba(255, 68, 0, 0.3);
+    border-radius: 40px;
+    margin: 40px 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.showroom h3 {
+    color: #ff8844;
+    font-size: 28px;
+}
+
+.showroom p {
+    color: #ccaa88;
     font-size: 18px;
 }
 
+.delivery-info {
+    margin-top: 15px;
+    color: #ffaa44;
+    font-size: 16px;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 18px;
+    margin: 0 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+.social-icons .facebook:hover { background: #1877f2; }
+.social-icons .whatsapp:hover { background: #25D366; }
+.social-icons .messenger:hover { background: #0084ff; }
+
+/* Sticky Facebook Order Button (Right Side) */
 .sticky-btn {
     position: fixed;
-    bottom: 0;
-    width: 100%;
-    background: #00c853;
-    text-align: center;
-    padding: 15px;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff4400, #cc2200);
+    padding: 14px 30px;
+    border-radius: 60px;
+    box-shadow: 0 0 20px rgba(255, 68, 0, 0.6);
+    z-index: 1000;
+    animation: dragonPulse 1.5s ease-in-out infinite;
 }
 
 .sticky-btn a {
     color: white;
-    font-size: 18px;
     text-decoration: none;
     font-weight: bold;
+    font-size: 18px;
+}
+
+.sticky-btn a::before {
+    content: "🐉 ";
+}
+
+/* WHATSAPP BUTTON (Left Side) */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    padding: 14px 25px;
+    border-radius: 60px;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+    z-index: 1000;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.8);
+}
+
+.whatsapp-btn a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.whatsapp-btn a::before {
+    content: "💬";
+    font-size: 22px;
+}
+
+@keyframes dragonPulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 68, 0, 0.5); }
+    50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(255, 68, 0, 0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 68, 0, 0.5); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 { font-size: 42px; }
+    .section h2 { font-size: 28px; }
+    .product { width: calc(50% - 20px); }
+    .trust-card { width: calc(50% - 20px); }
+    .social-icons a { font-size: 14px; padding: 8px 15px; margin: 0 8px; }
+    .whatsapp-btn { padding: 10px 18px; }
+    .whatsapp-btn a { font-size: 14px; }
+    .sticky-btn { padding: 10px 20px; }
+    .sticky-btn a { font-size: 14px; }
+}
+
+@media (max-width: 500px) {
+    .product { width: 100%; max-width: 300px; }
+    .trust-card { width: 100%; max-width: 250px; }
+    .social-icons a { display: inline-block; margin: 5px; }
+    .whatsapp-btn a span { display: none; }
+    .whatsapp-btn a::before { content: "💬 WhatsApp"; font-size: 12px; }
 }
 </style>
 </head>
@@ -87,112 +438,186 @@ header h1 {
 <body>
 
 <header>
-<h1>🐉 Dragon Cart</h1>
-<p>Premium looks for Everyday Style</p>
+<h1>🐉 DRAGON CART</h1>
+<p>🔥 Unleash Your Inner Dragon 🔥</p>
 <p>🚚 Cash on Delivery + Free Delivery</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">ORDER NOW</a>
 </header>
+
+<!-- TRUST SECTION - Why Choose Us -->
+<div class="trust-section">
+    <div class="trust-card">
+        <div class="icon">🚚</div>
+        <h4>Free Delivery</h4>
+        <p>All over Bangladesh</p>
+    </div>
+    <div class="trust-card">
+        <div class="icon">💰</div>
+        <h4>Cash on Delivery</h4>
+        <p>Pay when you receive</p>
+    </div>
+    <div class="trust-card">
+        <div class="icon">🔄</div>
+        <h4>7 Days Exchange</h4>
+        <p>Easy return policy</p>
+    </div>
+    <div class="trust-card">
+        <div class="icon">⭐</div>
+        <h4>Premium Quality</h4>
+        <p>100% genuine products</p>
+    </div>
+</div>
 
 <div class="section">
 <h2>🔥 Best Selling Men</h2>
-
 <div class="products">
 
 <div class="product">
+<span class="stock-badge">🔥 Only 5 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777122787641-7c3e7734-cb71-4fc2-8e7b-3db21dcda04b.jpg">
 <h3>Men old school</h3>
 <p class="price">1690 BDT</p>
 <p>Size: 41–43</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Men old school - 1690 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 3 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777127424512-a28e68bc-4222-445a-b5a2-61f63c4027de.jpg">
 <h3>Black Runner</h3>
 <p class="price">1690 BDT</p>
 <p>Size: 41–43</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Black Runner - 1690 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 7 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777122858090-87b8d0c1-4f93-41bd-8d83-892d93612a17.jpg">
 <h3>Urban Street</h3>
 <p class="price">1890 BDT</p>
 <p>Size: 40–43</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Urban Street - 1890 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 BEST DEAL</span>
 <img src="https://www.image2url.com/r2/default/images/1777128004358-2602710d-1c8a-43fd-ace7-e762df85867e.jpg">
 <h3>Men Army Vives</h3>
 <p class="price">1390 BDT</p>
 <p>Size: 40–43</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Men Army Vives - 1390 BDT', '_blank')">🐉 ORDER NOW</button>
+</div>
+</div>
 </div>
 
 <div class="section">
 <h2>🔥 Best Selling Women</h2>
-
 <div class="products">
 
 <div class="product">
+<span class="stock-badge">🔥 Only 4 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777127695921-e1dde05c-600b-42a7-99aa-6a513f81f398.jpg">
 <h3>Women Black Runner</h3>
 <p class="price">1580 BDT</p>
 <p>Size: 37–42</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Women Black Runner - 1580 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 6 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777271947881-050aa12a-1dbd-425b-8c8d-b6f837db3613.jpeg">
 <h3>Women Red Runner</h3>
 <p class="price">1580 BDT</p>
 <p>Size: 37–42</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Women Red Runner - 1580 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 8 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777273011078-29161ea2-5bc7-4e6b-8fd5-5b3bcc2fd6eb.jpeg">
 <h3>Girls favourite</h3>
 <p class="price">1280 BDT</p>
 <p>Size: 37–42</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Girls favourite - 1280 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 5 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777273225448-3814d3dc-4a2c-496b-a184-97010dd0feb3.jpeg">
 <h3>Girls favourite</h3>
 <p class="price">1280 BDT</p>
 <p>Size: 37–42</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Girls favourite - 1280 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 10 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777273320577-2684e3ef-51ca-4910-b57e-c797e842a6d9.jpeg">
-<h3>Women clasic bag</h3>
+<h3>Women classic bag</h3>
 <p class="price">1250 BDT</p>
 <p>Size: Regular</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Women classic bag - 1250 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 <div class="product">
+<span class="stock-badge">🔥 Only 10 Left</span>
 <img src="https://www.image2url.com/r2/default/images/1777273546084-b08f59e1-80d9-4dda-86a4-fe51c1672192.jpeg">
-<h3>Women clasic bag</h3>
+<h3>Women classic bag</h3>
 <p class="price">1250 BDT</p>
 <p>Size: Regular</p>
-<a class="btn" href="https://m.me/dragoncart001?text=I%20want%20to%20order">Order Now</a>
+<button class="product-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform?usp=pp_url&entry.2005620554=Women classic bag - 1250 BDT', '_blank')">🐉 ORDER NOW</button>
 </div>
 
 </div>
 </div>
 
-<div class="section">
-<h3>📍 Showroom</h3>
+<!-- CUSTOMER REVIEWS SECTION -->
+<div class="reviews-section">
+    <h3>⭐ What Our Customers Say ⭐</h3>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Excellent quality! The shoes are very comfortable. Delivery was fast."</p>
+            <div class="name">- Rahim, Dhaka</div>
+        </div>
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Love my new bag. Perfect for daily use. Will buy again from Dragon Cart."</p>
+            <div class="name">- Sumaiya, Comilla</div>
+        </div>
+        <div class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Best price in town. The shoes look exactly like the photos. Highly recommended!"</p>
+            <div class="name">- Hasan, Chittagong</div>
+        </div>
+    </div>
+</div>
+
+<!-- SOCIAL MEDIA ICONS -->
+<div class="social-icons">
+    <a href="https://www.facebook.com/share/1XLvZwoj9t/?mibextid=wwXIfr" class="facebook" target="_blank">📘 Facebook Page</a>
+    <a href="https://wa.me/8801760616706?text=I%20want%20to%20order%20from%20Dragon%20Cart" class="whatsapp" target="_blank">💬 WhatsApp</a>
+    <a href="https://m.me/dragoncart001" class="messenger" target="_blank">💬 Messenger</a>
+</div>
+
+<div class="showroom">
+<h3>🐉 Dragon's Lair Showroom 🐉</h3>
 <p>Bot-toli Bazar, Borkamta, Debidwar, Comilla</p>
+<p>📞 Call: 01760616706 (WhatsApp or Call)</p>
+<div class="delivery-info">
+    ⏰ Delivery time: 2-4 days (Dhaka) | 3-5 days (Outside Dhaka)
+</div>
 </div>
 
+<!-- Sticky Facebook Order Button (Right Side) -->
 <div class="sticky-btn">
-<a href="https://m.me/dragoncart001?text=I%20want%20to%20order">📩 ORDER NOW</a>
+<a href="#" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSceuZf0zy3vyFmX1jo_XrFU2S769SjD7qV-iIQuVJQG9UMPTA/viewform', '_blank'); return false;">🐉 ORDER NOW</a>
+</div>
+
+<!-- WHATSAPP BUTTON (Left Side) -->
+<div class="whatsapp-btn">
+    <a href="https://wa.me/8801760616706?text=I%20want%20to%20order%20from%20Dragon%20Cart" target="_blank">
+        💬 Order on WhatsApp
+    </a>
 </div>
 
 </body>
